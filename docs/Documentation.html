@@ -1,0 +1,122 @@
+<h1 id="assignment-aes-encyption-project---documentation">Assignment
+(AES Encyption Project) - Documentation</h1>
+<h2 id="cover">Cover</h2>
+<ul>
+<li>Project: Assignment (NDK AES‑GCM AuthKey)</li>
+<li>Package: <code>com.technonext.assignment</code></li>
+<li>Version: 1.0</li>
+<li>Date: 2025-09-06</li>
+</ul>
+<p><img src="./images/cover.png" alt="Cover Image" width="30%" height="30%"/></p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li>Introduction</li>
+<li>Architecture Overview (Layered)</li>
+<li>Crypto Design (Keystore + AES‑GCM)</li>
+<li>NDK Integration (libsodium path + fallback)</li>
+<li>Build &amp; Run</li>
+<li>App Walkthrough (UI)</li>
+<li>API Demo</li>
+</ol>
+<hr />
+<h2 id="introduction">1) Introduction</h2>
+<p>This app showcases secure header-based authentication using
+<code>AuthKey = Base64(iv||ciphertext||tag)</code> generated via
+AES‑GCM. Keys are managed with Android Keystore; encryption can be
+executed natively (libsodium) or in Kotlin as fallback.</p>
+<p><img src="./images/intro.png" alt="Intro Screenshot" width="12.5%" height="40%"/></p>
+<hr />
+<h2 id="architecture-overview">2) Architecture Overview</h2>
+<pre class="mermaid"><code>flowchart TD
+  UI[MainActivity (ViewBinding)] --&gt; SVC[AuthService]
+  SVC --&gt; ENC[EncryptionHelper]
+  ENC --&gt; KS[KeystoreManager]
+  ENC --&gt; JNI[NativeCrypto]
+  JNI --&gt; NDK[gcm_sodium.cpp]
+  SVC --&gt; NET[Retrofit (TestApiService)]</code></pre>
+<ul>
+<li>UI: <code>MainActivity</code> wires buttons to service calls.</li>
+<li>Service: <code>AuthService</code> orchestrates encryption +
+network.</li>
+<li>Crypto: <code>EncryptionHelper</code>, <code>KeystoreManager</code>,
+<code>NativeCrypto</code>.</li>
+<li>Native: <code>gcm_sodium.cpp</code> (AES‑GCM JNI),
+<code>aes_encryption.cpp</code> (legacy stubs).</li>
+<li>Network: <code>NetworkConfig</code>, <code>TestApiService</code>
+(httpbin.org).</li>
+</ul>
+<p><img src="./images/architecture.png" alt="Architecture" width="30%" height="30%"/></p>
+<hr />
+<h2 id="crypto-design-keystore-aesgcm">3) Crypto Design (Keystore +
+AES‑GCM)</h2>
+<h3 id="key-lifecycle">3.1 Key Lifecycle</h3>
+<ul>
+<li>Generate Keystore master key (non‑exportable AES‑GCM).</li>
+<li>Generate 256‑bit data key and wrap it with the master key; store
+wrapped blob.</li>
+<li>At runtime: unwrap data key, use for AES‑GCM, wipe from memory.</li>
+</ul>
+<p><img src="./images/key_lifecycle.png" alt="Key Lifecycle" width="40%" height="60%"/></p>
+<h3 id="aesgcm-payload">3.2 AES‑GCM Payload</h3>
+<ul>
+<li>IV: 12 bytes (random)</li>
+<li>Ciphertext||Tag: from AES‑GCM</li>
+<li>Payload (transport):
+<code>Base64(iv || ciphertext || tag)</code></li>
+<li>Optional AAD binds context (e.g.,
+<code>userId_timestamp</code>).</li>
+</ul>
+<p><img src="./images/payload.png" alt="Payload Format" width="30%" height="30%"/></p>
+<hr />
+<h2 id="ndk-integration">4) NDK Integration</h2>
+<ul>
+<li>JNI object: <code>NativeCrypto</code> with
+<code>generateIvGcm</code>, <code>encryptAesGcm</code>,
+<code>decryptAesGcm</code>.</li>
+<li>Native code: <code>gcm_sodium.cpp</code> (uses libsodium if compiled
+with USE_SODIUM), <code>aes_encryption.cpp</code> (legacy JNI
+demo).</li>
+<li>CMake: <code>app/src/main/cpp/CMakeLists.txt</code></li>
+</ul>
+<p><img src="./images/ndk_flow.png" alt="NDK Flow" width="40%" height="60%"/></p>
+<hr />
+<h2 id="build-run">5) Build &amp; Run</h2>
+<h3 id="prerequisites">5.1 Prerequisites</h3>
+<ul>
+<li>Android Studio, JDK 17+, Android SDK + NDK, CMake</li>
+</ul>
+<h3 id="steps">5.2 Steps</h3>
+<ol type="1">
+<li><p>Open the project in Android Studio.</p></li>
+<li><p>Sync Gradle.</p></li>
+<li><p>Select a device/emulator.</p></li>
+<li><p>Run ▶ or build via CLI:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> clean assembleDebug</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> installDebug</span></code></pre></div></li>
+<li><p>Grant network access if prompted.</p></li>
+</ol>
+<hr />
+<h2 id="app-walkthrough">6) App Walkthrough</h2>
+<ul>
+<li>Test NDK Encryption: Shows generated AES‑GCM payload.
+<img src="./images/test_encryption.png" alt="Test Encryption" width="12.5%" height="40%"/></li>
+<li>Test API Call: Sends <code>AuthKey</code> to
+<code>httpbin.org/headers</code>; echoes headers.
+<img src="./images/test_api.png" alt="Test API" width="12.5%" height="40%"/></li>
+<li>Health Check: Verifies network path via
+<code>httpbin.org/get</code>.
+<img src="./images/health.png" alt="Health Check" width="12.5%" height="40%"/></li>
+</ul>
+<hr />
+<h2 id="api-demo">7) API Demo</h2>
+<ul>
+<li>Base URL: <code>https://httpbin.org/</code></li>
+<li>Endpoints used:
+<ul>
+<li><code>GET /headers</code> (shows <code>AuthKey</code> header)</li>
+<li><code>GET /get</code> (connectivity)</li>
+</ul></li>
+</ul>
+<p><img src="./images/api_headers.png" alt="API Headers" width="30%" height="30%"/></p>
