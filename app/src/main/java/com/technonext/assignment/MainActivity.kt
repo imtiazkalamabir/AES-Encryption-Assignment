@@ -7,15 +7,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.technonext.assignment.databinding.ActivityMainBinding
-import com.technonext.assignment.service.AuthService
+import com.technonext.assignment.presentation.MainViewModel
+import com.technonext.assignment.presentation.ViewModelFactory
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var authService: AuthService
+    private lateinit var viewModel: MainViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,8 +32,13 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        authService = AuthService()
+        // Initialize ViewModel with manual DI
+        val appContainer = (application as AssignmentApplication).appContainer
+        val viewModelFactory = ViewModelFactory(appContainer)
+        viewModel = ViewModelProvider(this, viewModelFactory)[MainViewModel::class.java]
+        
         setupClickListeners()
+        observeViewModel()
     }
 
     private fun setupClickListeners() {
@@ -40,118 +47,33 @@ class MainActivity : AppCompatActivity() {
         binding.healthCheckBtn.setOnClickListener { performHealthCheck() }
     }
 
+    private fun observeViewModel() {
+        lifecycleScope.launch {
+            viewModel.uiState.collect { uiState ->
+                displayResult(uiState.result)
+                showProgress(uiState.isLoading)
+                
+                if (uiState.message.isNotEmpty()) {
+                    showToast(uiState.message)
+                }
+            }
+        }
+    }
+
     private fun testNDKEncryption() {
         val userId = binding.userIdInput.text.toString().trim()
         val sessionId = binding.sessionIdInput.text.toString().trim()
-        if (userId.isEmpty() || sessionId.isEmpty()) {
-            showToast("Please enter both User ID and Session ID")
-            return
-        }
-        showProgress(true)
-        try {
-            val helper = EncryptionHelper()
-            val input = "${userId}_${sessionId}"
-            val aad = input
-            val gcmPayload = helper.generateAuthKeyGcm(this, input, aad)
-            val result = """
-                === AES-GCM Encryption Test ===
-                Input: $input
-                AAD: $aad
-                AuthKey (Base64 iv||ciphertext||tag):
-                $gcmPayload
-            """.trimIndent()
-            displayResult(result)
-            showToast("AES-GCM encryption test completed!")
-        } catch (e: Exception) {
-            val errorResult = """
-                === AES-GCM Encryption Test Failed ===
-                Error: ${e.message}
-            """.trimIndent()
-            displayResult(errorResult)
-            showToast("Encryption test failed: ${e.message}")
-        } finally {
-            showProgress(false)
-        }
+        viewModel.testNDKEncryption(this, userId, sessionId)
     }
 
     private fun testApiCall() {
         val userId = binding.userIdInput.text.toString().trim()
         val sessionId = binding.sessionIdInput.text.toString().trim()
-        if (userId.isEmpty() || sessionId.isEmpty()) {
-            showToast("Please enter both User ID and Session ID")
-            return
-        }
-        showProgress(true)
-        lifecycleScope.launch {
-            try {
-                val result = authService.testEncryptedAuth(this@MainActivity, userId, sessionId)
-                result.fold(
-                    onSuccess = { response ->
-                        val resultText = """
-                            === API Call Test Results ===
-                            Status: SUCCESS
-                            Response: $response
-                        """.trimIndent()
-                        displayResult(resultText)
-                        showToast("API call successful!")
-                    },
-                    onFailure = { error ->
-                        val errorResult = """
-                            === API Call Test Failed ===
-                            Error: ${error.message}
-                        """.trimIndent()
-                        displayResult(errorResult)
-                        showToast("API call failed: ${error.message}")
-                    }
-                )
-            } catch (e: Exception) {
-                val errorResult = """
-                    === API Call Test Exception ===
-                    Exception: ${e.message}
-                """.trimIndent()
-                displayResult(errorResult)
-                showToast("API call exception: ${e.message}")
-            } finally {
-                showProgress(false)
-            }
-        }
+        viewModel.testApiCall(this, userId, sessionId)
     }
 
     private fun performHealthCheck() {
-        showProgress(true)
-        lifecycleScope.launch {
-            try {
-                val result = authService.healthCheck()
-                result.fold(
-                    onSuccess = { response ->
-                        val resultText = """
-                            === Health Check Results ===
-                            Status: SUCCESS
-                            Response: $response
-                        """.trimIndent()
-                        displayResult(resultText)
-                        showToast("Health check successful!")
-                    },
-                    onFailure = { error ->
-                        val errorResult = """
-                            === Health Check Failed ===
-                            Error: ${error.message}
-                        """.trimIndent()
-                        displayResult(errorResult)
-                        showToast("Health check failed: ${error.message}")
-                    }
-                )
-            } catch (e: Exception) {
-                val errorResult = """
-                    === Health Check Exception ===
-                    Exception: ${e.message}
-                """.trimIndent()
-                displayResult(errorResult)
-                showToast("Health check exception: ${e.message}")
-            } finally {
-                showProgress(false)
-            }
-        }
+        viewModel.performHealthCheck()
     }
 
     private fun displayResult(result: String) {

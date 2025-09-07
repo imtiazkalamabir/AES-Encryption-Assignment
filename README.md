@@ -1,280 +1,278 @@
-# NDK Encryption API Demo
+# Android Assignment - MVVM Clean Architecture with NDK Encryption
 
-This Android project demonstrates the implementation of API calls with encrypted key authorization using the Android NDK (Native Development Kit). The project showcases how to integrate C/C++ encryption mechanisms with Kotlin Android applications through JNI (Java Native Interface).
+An Android application demonstrating **MVVM Clean Architecture** with **NDK-based AES-GCM encryption** and **API integration**. The app showcases secure authentication using native C++ encryption libraries and follows modern Android development best practices.
 
-## Features
+## 🏗️ **Architecture Overview**
 
-- **AES Encryption**: Implements AES-128 encryption in C++ using the Android NDK
-- **JNI Integration**: Seamless communication between Kotlin and native C++ code
-- **Retrofit API Integration**: Modern HTTP client with encrypted authentication headers
-- **Comprehensive Testing**: Unit tests for both encryption and API functionality
-- **User-Friendly UI**: Simple interface to test all functionality
-
-## Project Structure
+This project implements **Clean Architecture** with **MVVM pattern** using manual dependency injection:
 
 ```
-app/
-├── src/
-│   ├── main/
-│   │   ├── cpp/                    # Native C++ code
-│   │   │   ├── CMakeLists.txt      # CMake build configuration
-│   │   │   ├── aes.h              # AES encryption header
-│   │   │   ├── aes.cpp            # AES encryption implementation
-│   │   │   └── encryption.cpp     # JNI interface
-│   │   ├── java/com/technonext/assignment/
-│   │   │   ├── EncryptionHelper.kt    # JNI wrapper class
-│   │   │   ├── MainActivity.kt        # Main activity with UI
-│   │   │   ├── api/
-│   │   │   │   └── ApiService.kt      # Retrofit API interface
-│   │   │   ├── model/
-│   │   │   │   └── ApiResponse.kt     # Data models
-│   │   │   ├── network/
-│   │   │   │   └── NetworkConfig.kt   # Network configuration
-│   │   │   └── service/
-│   │   │       └── AuthService.kt     # Authentication service
-│   │   └── res/
-│   │       └── layout/
-│   │           └── activity_main.xml  # UI layout
-│   └── test/
-│       └── java/com/technonext/assignment/
-│           ├── EncryptionHelperTest.kt # Unit tests for encryption
-│           └── AuthServiceTest.kt      # Unit tests for auth service
+┌─────────────────────────────────────────────────────────────┐
+│                    Presentation Layer                       │
+│  ┌─────────────────┐    ┌──────────────────────────────────┐ │
+│  │   MainActivity  │────│         MainViewModel           │ │
+│  │   (UI/View)     │    │      (Business Logic)           │ │
+│  └─────────────────┘    └──────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                                    │
+┌─────────────────────────────────────────────────────────────┐
+│                     Domain Layer                            │
+│  ┌─────────────────────────────────────────────────────────┐ │
+│  │                   Use Cases                             │ │
+│  │  • TestEncryptedAuthUseCase                             │ │
+│  │  • PerformHealthCheckUseCase                            │ │
+│  │  • GenerateEncryptedKeyUseCase                          │ │
+│  │  • AuthenticateUserUseCase                              │ │
+│  │  • GetUserProfileUseCase                                │ │
+│  └─────────────────────────────────────────────────────────┘ │
+│  ┌─────────────────────────────────────────────────────────┐ │
+│  │              Repository Interface                       │ │
+│  │                AuthRepository                           │ │
+│  └─────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                                    │
+┌─────────────────────────────────────────────────────────────┐
+│                     Data Layer                              │
+│  ┌─────────────────────────────────────────────────────────┐ │
+│  │            Repository Implementation                     │ │
+│  │               AuthRepositoryImpl                        │ │
+│  └─────────────────────────────────────────────────────────┘ │
+│  ┌─────────────────────────────────────────────────────────┐ │
+│  │                Data Sources                             │ │
+│  │  • ApiService (REST API)                               │ │
+│  │  • TestApiService (Testing API)                        │ │
+│  │  • EncryptionHelper (NDK Crypto)                       │ │
+│  └─────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-## Technical Implementation
+## 🔐 **Security Features**
 
-### 1. NDK Configuration
+### **NDK-based AES-GCM Encryption**
+- **Native C++ Implementation**: Uses libsodium for cryptographic operations
+- **AES-GCM Algorithm**: Provides both confidentiality and authenticity
+- **Android Keystore Integration**: Secure key storage and management
+- **Fallback Mechanism**: Kotlin-based AES-GCM if native library fails
 
-The project is configured to use the Android NDK with CMake:
+### **Encryption Flow**
+1. **Key Generation**: Secure keys stored in Android Keystore
+2. **Data Encryption**: User credentials encrypted with AES-GCM
+3. **AuthKey Creation**: Base64-encoded payload (IV || Ciphertext || Tag)
+4. **API Authentication**: Encrypted AuthKey sent as HTTP header
 
+## 🚀 **Key Features**
+
+- ✅ **MVVM Clean Architecture** with manual dependency injection
+- ✅ **NDK Integration** with C++ encryption libraries
+- ✅ **AES-GCM Encryption** for secure authentication
+- ✅ **Android Keystore** integration for key management
+- ✅ **Reactive UI** using StateFlow and Coroutines
+- ✅ **API Integration** with Retrofit and OkHttp
+- ✅ **Error Handling** with Result types
+- ✅ **Modern Android** development practices
+
+## 📱 **App Functionality**
+
+### **Main Features**
+1. **NDK Encryption Test**: Test native AES-GCM encryption
+2. **API Authentication**: Test encrypted authentication with remote API
+3. **Health Check**: Monitor API availability
+4. **User Authentication**: Complete user auth flow
+5. **User Profile**: Fetch user profile data
+
+### **UI Components**
+- User ID and Session ID input fields
+- Three action buttons for different operations
+- Real-time result display with scrollable output
+- Progress indicators for async operations
+- Toast notifications for user feedback
+
+## 🛠️ **Technical Stack**
+
+### **Languages & Frameworks**
+- **Kotlin**: Main application language
+- **C++**: NDK encryption implementation
+- **XML**: UI layouts
+
+### **Architecture Components**
+- **ViewModel**: UI-related data holder
+- **StateFlow**: Reactive state management
+- **Coroutines**: Asynchronous programming
+- **ViewBinding**: Type-safe view access
+
+### **Networking**
+- **Retrofit**: REST API client
+- **OkHttp**: HTTP client
+- **Gson**: JSON serialization
+
+### **Security**
+- **NDK**: Native development kit
+- **libsodium**: Cryptographic library
+- **Android Keystore**: Secure key storage
+- **AES-GCM**: Authenticated encryption
+
+## 📁 **Project Structure**
+
+```
+app/src/main/
+├── java/com/technonext/assignment/
+│   ├── presentation/               # Presentation Layer
+│   │   ├── MainViewModel.kt       # ViewModel with UI state
+│   │   └── ViewModelFactory.kt    # ViewModel factory
+│   ├── domain/                    # Domain Layer
+│   │   ├── repository/
+│   │   │   └── AuthRepository.kt  # Repository interface
+│   │   └── usecase/               # Business logic use cases
+│   │       ├── TestEncryptedAuthUseCase.kt
+│   │       ├── PerformHealthCheckUseCase.kt
+│   │       ├── GenerateEncryptedKeyUseCase.kt
+│   │       ├── AuthenticateUserUseCase.kt
+│   │       └── GetUserProfileUseCase.kt
+│   ├── data/                      # Data Layer
+│   │   └── repository/
+│   │       └── AuthRepositoryImpl.kt # Repository implementation
+│   ├── di/                        # Dependency Injection
+│   │   └── AppContainer.kt        # Manual DI container
+│   ├── api/                       # API interfaces
+│   │   ├── ApiService.kt
+│   │   └── TestApiService.kt
+│   ├── model/                     # Data models
+│   │   ├── ApiResponse.kt
+│   │   ├── AuthResponse.kt
+│   │   └── User.kt
+│   ├── network/                   # Network configuration
+│   │   └── NetworkConfig.kt
+│   ├── crypto/                    # Cryptographic utilities
+│   │   ├── KeystoreManager.kt
+│   │   └── AesGcmFallback.kt
+│   ├── service/                   # Service layer
+│   │   └── AuthService.kt
+│   ├── EncryptionHelper.kt        # Main encryption interface
+│   ├── NativeCrypto.kt           # JNI bridge
+│   ├── MainActivity.kt            # Main activity
+│   └── AssignmentApplication.kt   # Application class
+├── cpp/                           # NDK Implementation
+│   ├── CMakeLists.txt            # CMake build configuration
+│   ├── aes_gcm_crypto.cpp        # AES-GCM implementation
+│   ├── aes_gcm_crypto.h          # Crypto headers
+│   └── JniCallNative.cpp         # JNI interface
+└── res/                          # Android resources
+    ├── layout/
+    │   └── activity_main.xml     # Main UI layout
+    ├── values/
+    │   ├── strings.xml
+    │   ├── colors.xml
+    │   └── themes.xml
+    └── ...
+```
+
+## 🔧 **Build Requirements**
+
+### **Environment**
+- **Android Studio**: Arctic Fox or later
+- **Android SDK**: API 24+ (Android 7.0)
+- **NDK**: Version 21.0 or later
+- **CMake**: 3.22.1 or later
+
+### **Dependencies**
 ```kotlin
-// app/build.gradle.kts
-android {
-    defaultConfig {
-        ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
-        }
-        
-        externalNativeBuild {
-            cmake {
-                cppFlags += "-std=c++17"
-                arguments += "-DANDROID_STL=c++_shared"
-            }
-        }
-    }
-    
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
-    }
-}
-```
+// Core Android
+implementation 'androidx.core:core-ktx:1.10.1'
+implementation 'androidx.appcompat:appcompat:1.6.1'
+implementation 'com.google.android.material:material:1.10.0'
 
-### 2. AES Encryption Implementation
+// Architecture Components
+implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0'
+implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.7.0'
 
-The AES encryption is implemented in C++ with the following features:
-
-- **AES-128 encryption** with proper key expansion
-- **PKCS7 padding** for variable-length inputs
-- **S-box substitution** and **MixColumns** operations
-- **Round key generation** with proper constants
-
-Key functions:
-- `AESEncrypt()`: Main encryption function
-- `KeyExpansion()`: Generates round keys from master key
-- `SubBytes()`, `ShiftRows()`, `MixColumns()`: AES transformation functions
-
-### 3. JNI Interface
-
-The JNI interface provides two main functions:
-
-```cpp
-// Generate encrypted authentication key
-JNIEXPORT jstring JNICALL
-Java_com_technonext_assignment_EncryptionHelper_generateAuthKey(JNIEnv *env, jobject thiz, jstring input);
-
-// Generate hash for additional security
-JNIEXPORT jstring JNICALL
-Java_com_technonext_assignment_EncryptionHelper_generateHash(JNIEnv *env, jobject thiz, jstring input);
-```
-
-### 4. Kotlin Integration
-
-The `EncryptionHelper` class provides a clean Kotlin interface:
-
-```kotlin
-class EncryptionHelper {
-    companion object {
-        init {
-            System.loadLibrary("encryption")
-        }
-    }
-    
-    external fun generateAuthKey(input: String): String
-    external fun generateHash(input: String): String
-    
-    fun generateCompleteAuthKey(userId: String, sessionId: String): String {
-        val timestamp = System.currentTimeMillis()
-        val combinedInput = "${userId}_${sessionId}_${timestamp}"
-        
-        val encryptedKey = generateAuthKey(combinedInput)
-        val hash = generateHash(combinedInput)
-        
-        return "${encryptedKey}_${hash}"
-    }
-}
-```
-
-### 5. API Integration
-
-The project uses Retrofit for API calls with encrypted authentication:
-
-```kotlin
-interface ApiService {
-    @GET("test")
-    suspend fun testAuthKey(
-        @Header("AuthKey") authKey: String,
-        @Query("timestamp") timestamp: Long = System.currentTimeMillis()
-    ): Response<ApiResponse<TestResponse>>
-}
-```
-
-## Usage
-
-### Running the Application
-
-1. **Build the project**:
-   ```bash
-   ./gradlew assembleDebug
-   ```
-
-2. **Install on device/emulator**:
-   ```bash
-   ./gradlew installDebug
-   ```
-
-3. **Run the app** and use the UI to test:
-   - Enter User ID and Session ID
-   - Click "Test NDK Encryption" to verify encryption works
-   - Click "Test API Call with Encrypted Auth" to test API integration
-   - Click "Health Check" to verify network connectivity
-
-### Testing
-
-Run the unit tests:
-
-```bash
-# Run all tests
-./gradlew test
-
-# Run specific test class
-./gradlew test --tests "com.technonext.assignment.EncryptionHelperTest"
-./gradlew test --tests "com.technonext.assignment.AuthServiceTest"
-```
-
-## Security Considerations
-
-### Current Implementation
-- Uses a fixed AES key for demonstration purposes
-- Implements basic PKCS7 padding
-- Includes timestamp-based uniqueness
-
-### Production Recommendations
-- **Key Management**: Use Android Keystore for secure key storage
-- **Key Derivation**: Implement PBKDF2 or similar for key derivation
-- **Randomization**: Use cryptographically secure random number generation
-- **Key Rotation**: Implement regular key rotation mechanisms
-- **Certificate Pinning**: Add certificate pinning for API calls
-- **Obfuscation**: Use ProGuard/R8 for code obfuscation
-
-## Dependencies
-
-The project uses the following key dependencies:
-
-```kotlin
-// Network
-implementation("com.squareup.retrofit2:retrofit:2.9.0")
-implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-implementation("com.squareup.okhttp3:okhttp:4.12.0")
-implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+// Networking
+implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
 
 // Coroutines
-implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-
-// Lifecycle
-implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
-implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
+implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
 ```
 
-## API Endpoints
+## 🚀 **Getting Started**
 
-The demo uses `jsonplaceholder.typicode.com` for testing. In a real implementation, you would:
+### **1. Clone Repository**
+```bash
+git clone <repository-url>
+cd Assignment
+```
 
-1. **Replace the base URL** in `NetworkConfig.kt`
-2. **Implement proper server-side validation** of the AuthKey header
-3. **Add proper error handling** for authentication failures
-4. **Implement token refresh** mechanisms
+### **2. Open in Android Studio**
+- Open Android Studio
+- Select "Open an existing project"
+- Navigate to the project directory
 
-## Troubleshooting
+### **3. Build Project**
+```bash
+./gradlew clean assembleDebug
+```
 
-### Common Issues
+### **4. Run Application**
+- Connect Android device or start emulator
+- Click "Run" button in Android Studio
+- Or use command line:
+```bash
+./gradlew installDebug
+```
 
-1. **NDK Build Failures**:
-   - Ensure NDK is installed in Android Studio
-   - Check CMake version compatibility
-   - Verify ABI filters match your target devices
+## 📖 **Usage Instructions**
 
-2. **JNI Loading Errors**:
-   - Verify library name matches CMakeLists.txt
-   - Check that native methods are properly declared
-   - Ensure proper method signatures
+### **Testing NDK Encryption**
+1. Enter User ID and Session ID
+2. Click "Test NDK Encryption"
+3. View encrypted AuthKey in results
 
-3. **API Call Failures**:
-   - Check internet permissions in AndroidManifest.xml
-   - Verify network connectivity
-   - Check API endpoint availability
+### **Testing API Authentication**
+1. Enter User ID and Session ID
+2. Click "Test API Call with Encrypted Auth"
+3. View API response with authentication headers
 
-### Debug Tips
+### **Health Check**
+1. Click "Health Check"
+2. Monitor API availability status
 
-- Use `adb logcat` to view native library logs
-- Enable HTTP logging in `NetworkConfig.kt`
-- Use breakpoints in JNI methods for debugging
-- Check device logs for NDK-related errors
+## 🧪 **Testing**
 
-## Future Enhancements
+### **Unit Tests**
+```bash
+./gradlew test
+```
 
-1. **Enhanced Security**:
-   - Implement RSA encryption for key exchange
-   - Add digital signatures for message integrity
-   - Use hardware-backed keystore
+- Unit tests (local JVM with Robolectric + MockWebServer)
+  - Run: `./gradlew test` (no emulator/instrumentation required)
+  - Covers:
+    - `EncryptionHelper.generateAuthKeyGcm`: verifies Base64 payload format (IV 12 bytes, tag 16 bytes)
+    - `AuthRepositoryImpl.testEncryptedAuth`: verifies AuthKey header is sent and server response is parsed into `Result<Map<String, Any>>`
 
-2. **Performance Optimization**:
-   - Implement encryption caching
-   - Add background processing for large data
-   - Optimize native code performance
+### **Instrumented Tests**
+```bash
+./gradlew connectedAndroidTest
+```
 
-3. **Additional Features**:
-   - Biometric authentication integration
-   - Multi-factor authentication
-   - Session management
-   - Offline encryption capabilities
+### **Manual Testing**
+- Test encryption with various input combinations
+- Verify API responses and error handling
+- Check UI state updates and loading indicators
 
-## License
+## 🔍 **API Endpoints**
 
-This project is for educational and demonstration purposes. Please ensure compliance with your organization's security policies before using in production.
+The app uses **httpbin.org** for testing purposes:
 
-## Contributing
+- **Authentication Test**: `GET /headers` with AuthKey header
+- **Health Check**: `GET /status/200`
+- **User Profile**: Mock endpoints for demonstration
 
-Feel free to submit issues and enhancement requests. When contributing:
+## 🏆 **Best Practices Implemented**
 
-1. Follow the existing code style
-2. Add appropriate unit tests
-3. Update documentation as needed
-4. Ensure all tests pass before submitting
-
----
-
-**Note**: This implementation is for educational purposes. For production use, consult with security experts and implement additional security measures as required by your specific use case.
+- **Clean Architecture**: Separation of concerns across layers
+- **SOLID Principles**: Single responsibility, dependency inversion
+- **Reactive Programming**: StateFlow for reactive UI updates
+- **Error Handling**: Result types for safe error propagation
+- **Security**: Native encryption with secure key storage
+- **Testing**: Structured for comprehensive unit testing
+- **Performance**: Lazy initialization and efficient coroutines
 

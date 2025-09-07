@@ -1,122 +1,702 @@
-<h1 id="assignment-aes-encyption-project---documentation">Assignment
-(AES Encyption Project) - Documentation</h1>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Android Assignment - Documentation</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Android Assignment - Documentation</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#android-assignment---documentation"
+id="toc-android-assignment---documentation">Android Assignment -
+Documentation</a>
+<ul>
+<li><a href="#cover" id="toc-cover">Cover</a></li>
+<li><a href="#table-of-contents" id="toc-table-of-contents">Table of
+Contents</a></li>
+<li><a href="#introduction" id="toc-introduction">1)
+Introduction</a></li>
+<li><a href="#architecture" id="toc-architecture">2) Architecture</a>
+<ul>
+<li><a href="#architecture-benefits"
+id="toc-architecture-benefits"><strong>Architecture
+Benefits:</strong></a></li>
+</ul></li>
+<li><a href="#domain-layer" id="toc-domain-layer">3) Domain Layer</a>
+<ul>
+<li><a href="#repository-interface"
+id="toc-repository-interface"><strong>Repository
+Interface</strong></a></li>
+<li><a href="#use-cases-business-logic"
+id="toc-use-cases-business-logic"><strong>Use Cases (Business
+Logic)</strong></a></li>
+<li><a href="#use-case-example" id="toc-use-case-example"><strong>Use
+Case Example</strong></a></li>
+</ul></li>
+<li><a href="#data-layer" id="toc-data-layer">4) Data Layer</a>
+<ul>
+<li><a href="#repository-implementation"
+id="toc-repository-implementation"><strong>Repository
+Implementation</strong></a></li>
+<li><a href="#data-sources" id="toc-data-sources"><strong>Data
+Sources</strong></a></li>
+</ul></li>
+<li><a href="#presentation-layer" id="toc-presentation-layer">5)
+Presentation Layer</a>
+<ul>
+<li><a href="#viewmodel-with-reactive-state"
+id="toc-viewmodel-with-reactive-state"><strong>ViewModel with Reactive
+State</strong></a></li>
+<li><a href="#ui-state-management"
+id="toc-ui-state-management"><strong>UI State
+Management</strong></a></li>
+<li><a href="#mainactivity-clean-ui-logic"
+id="toc-mainactivity-clean-ui-logic"><strong>MainActivity (Clean UI
+Logic)</strong></a></li>
+</ul></li>
+<li><a href="#dependency-injection" id="toc-dependency-injection">6)
+Dependency Injection</a>
+<ul>
+<li><a href="#appcontainer-di-container"
+id="toc-appcontainer-di-container"><strong>AppContainer (DI
+Container)</strong></a></li>
+<li><a href="#viewmodelfactory"
+id="toc-viewmodelfactory"><strong>ViewModelFactory</strong></a></li>
+</ul></li>
+<li><a href="#crypto-implementation" id="toc-crypto-implementation">7)
+Crypto Implementation</a>
+<ul>
+<li><a href="#encryption-process"
+id="toc-encryption-process"><strong>Encryption Process</strong></a></li>
+<li><a href="#encryptionhelper-implementation"
+id="toc-encryptionhelper-implementation"><strong>EncryptionHelper
+Implementation</strong></a></li>
+</ul></li>
+<li><a href="#ndk-integration" id="toc-ndk-integration">8) NDK
+Integration</a>
+<ul>
+<li><a href="#jni-bridge" id="toc-jni-bridge"><strong>JNI
+Bridge</strong></a></li>
+</ul></li>
+<li><a href="#build-run" id="toc-build-run">9) Build &amp; Run</a>
+<ul>
+<li><a href="#prerequisites"
+id="toc-prerequisites"><strong>Prerequisites</strong></a></li>
+<li><a href="#build-commands" id="toc-build-commands"><strong>Build
+Commands</strong></a></li>
+<li><a href="#project-dependencies"
+id="toc-project-dependencies"><strong>Project
+Dependencies</strong></a></li>
+</ul></li>
+<li><a href="#app-features" id="toc-app-features">10) App Features</a>
+<ul>
+<li><a href="#main-features" id="toc-main-features"><strong>Main
+Features</strong></a></li>
+<li><a href="#ui-components" id="toc-ui-components"><strong>UI
+Components</strong></a></li>
+</ul></li>
+<li><a href="#api-integration" id="toc-api-integration">11) API
+Integration</a>
+<ul>
+<li><a href="#api-endpoints" id="toc-api-endpoints"><strong>API
+Endpoints</strong></a></li>
+<li><a href="#authentication-flow"
+id="toc-authentication-flow"><strong>Authentication
+Flow</strong></a></li>
+<li><a href="#payload-structure"
+id="toc-payload-structure"><strong>Payload Structure</strong></a></li>
+<li><a href="#example-api-response"
+id="toc-example-api-response"><strong>Example API
+Response</strong></a></li>
+</ul></li>
+<li><a href="#conclusion"
+id="toc-conclusion"><strong>Conclusion</strong></a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="android-assignment---documentation">Android Assignment -
+Documentation</h1>
 <h2 id="cover">Cover</h2>
 <ul>
-<li>Project: Assignment (NDK AES‑GCM AuthKey)</li>
+<li>Project: Android Assignment (NDK AES‑GCM)</li>
 <li>Package: <code>com.technonext.assignment</code></li>
-<li>Version: 1.0</li>
-<li>Date: 2025-09-06</li>
+<li>Architecture: Clean Architecture with Manual DI</li>
+<li>Version: 2.0</li>
+<li>Date: 2025-09-07</li>
 </ul>
-<p><img src="./images/cover.png" alt="Cover Image" width="30%" height="30%"/></p>
+<p><img src="images/cover.png" alt="Cover Image" width="30%" height="30%"/></p>
 <hr />
 <h2 id="table-of-contents">Table of Contents</h2>
 <ol type="1">
-<li>Introduction</li>
-<li>Architecture Overview (Layered)</li>
-<li>Crypto Design (Keystore + AES‑GCM)</li>
-<li>NDK Integration (libsodium path + fallback)</li>
-<li>Build &amp; Run</li>
-<li>App Walkthrough (UI)</li>
-<li>API Demo</li>
+<li><a href="#1-introduction">Introduction</a></li>
+<li><a href="#2-architecture">Architecture</a></li>
+<li><a href="#3-domain-layer">Domain Layer</a></li>
+<li><a href="#4-data-layer">Data Layer</a></li>
+<li><a href="#5-presentation-layer">Presentation Layer</a></li>
+<li><a href="#6-dependency-injection">Dependency Injection</a></li>
+<li><a href="#7-crypto-implementation">Crypto Implementation</a></li>
+<li><a href="#8-ndk-integration">NDK Integration</a></li>
+<li><a href="#9-build--run">Build &amp; Run</a></li>
+<li><a href="#10-app-features">App Features</a></li>
+<li><a href="#11-api-integration">API Integration</a></li>
 </ol>
 <hr />
 <h2 id="introduction">1) Introduction</h2>
-<p>This app showcases secure header-based authentication using
-<code>AuthKey = Base64(iv||ciphertext||tag)</code> generated via
-AES‑GCM. Keys are managed with Android Keystore; encryption can be
-executed natively (libsodium) or in Kotlin as fallback.</p>
-<p><img src="./images/intro.png" alt="Intro Screenshot" width="12.5%" height="40%"/></p>
+<p>This Android application demonstrates <strong>MVVM Clean
+Architecture</strong> with <strong>NDK-based AES-GCM
+encryption</strong>. The app showcases modern Android development
+practices including reactive UI with StateFlow, manual dependency
+injection, and secure authentication using native C++ encryption
+libraries.</p>
+<p><strong>Key Features:</strong> - ✅ Clean Architecture with clear
+separation of concerns - ✅ NDK integration with C++ encryption
+libraries<br />
+- ✅ AES-GCM encryption with Android Keystore - ✅ Reactive UI using
+StateFlow and Coroutines - ✅ Manual dependency injection container - ✅
+Comprehensive error handling with Result types</p>
+<p><img src="images/intro.png" alt="App Screenshot" width="25%" height="25%"/></p>
 <hr />
-<h2 id="architecture-overview">2) Architecture Overview</h2>
-<pre class="mermaid"><code>flowchart TD
-  UI[MainActivity (ViewBinding)] --&gt; SVC[AuthService]
-  SVC --&gt; ENC[EncryptionHelper]
-  ENC --&gt; KS[KeystoreManager]
-  ENC --&gt; JNI[NativeCrypto]
-  JNI --&gt; NDK[gcm_sodium.cpp]
-  SVC --&gt; NET[Retrofit (TestApiService)]</code></pre>
+<h2 id="architecture">2) Architecture</h2>
+<p>The project follows <strong>MVVM Clean Architecture
+principles</strong> with a layered design:</p>
+<!-- Mermaid architecture diagram removed. See image below. -->
+<p><img src="images/mvvm_architecture.png" alt="Architecture Diagram" width="40%" height="40%"/></p>
+<h3 id="architecture-benefits"><strong>Architecture
+Benefits:</strong></h3>
 <ul>
-<li>UI: <code>MainActivity</code> wires buttons to service calls.</li>
-<li>Service: <code>AuthService</code> orchestrates encryption +
-network.</li>
-<li>Crypto: <code>EncryptionHelper</code>, <code>KeystoreManager</code>,
-<code>NativeCrypto</code>.</li>
-<li>Native: <code>gcm_sodium.cpp</code> (AES‑GCM JNI),
-<code>aes_encryption.cpp</code> (legacy stubs).</li>
-<li>Network: <code>NetworkConfig</code>, <code>TestApiService</code>
-(httpbin.org).</li>
+<li><strong>Testability</strong>: Each layer can be tested
+independently</li>
+<li><strong>Maintainability</strong>: Changes in one layer don't affect
+others</li>
+<li><strong>Scalability</strong>: Easy to add new features following the
+same patterns</li>
+<li><strong>Separation of Concerns</strong>: Clear responsibilities for
+each component</li>
 </ul>
-<p><img src="./images/architecture.png" alt="Architecture" width="30%" height="30%"/></p>
 <hr />
-<h2 id="crypto-design-keystore-aesgcm">3) Crypto Design (Keystore +
-AES‑GCM)</h2>
-<h3 id="key-lifecycle">3.1 Key Lifecycle</h3>
-<ul>
-<li>Generate Keystore master key (non‑exportable AES‑GCM).</li>
-<li>Generate 256‑bit data key and wrap it with the master key; store
-wrapped blob.</li>
-<li>At runtime: unwrap data key, use for AES‑GCM, wipe from memory.</li>
-</ul>
-<p><img src="./images/key_lifecycle.png" alt="Key Lifecycle" width="40%" height="60%"/></p>
-<h3 id="aesgcm-payload">3.2 AES‑GCM Payload</h3>
-<ul>
-<li>IV: 12 bytes (random)</li>
-<li>Ciphertext||Tag: from AES‑GCM</li>
-<li>Payload (transport):
-<code>Base64(iv || ciphertext || tag)</code></li>
-<li>Optional AAD binds context (e.g.,
-<code>userId_timestamp</code>).</li>
-</ul>
-<p><img src="./images/payload.png" alt="Payload Format" width="30%" height="30%"/></p>
-<hr />
-<h2 id="ndk-integration">4) NDK Integration</h2>
-<ul>
-<li>JNI object: <code>NativeCrypto</code> with
-<code>generateIvGcm</code>, <code>encryptAesGcm</code>,
-<code>decryptAesGcm</code>.</li>
-<li>Native code: <code>gcm_sodium.cpp</code> (uses libsodium if compiled
-with USE_SODIUM), <code>aes_encryption.cpp</code> (legacy JNI
-demo).</li>
-<li>CMake: <code>app/src/main/cpp/CMakeLists.txt</code></li>
-</ul>
-<p><img src="./images/ndk_flow.png" alt="NDK Flow" width="40%" height="60%"/></p>
-<hr />
-<h2 id="build-run">5) Build &amp; Run</h2>
-<h3 id="prerequisites">5.1 Prerequisites</h3>
-<ul>
-<li>Android Studio, JDK 17+, Android SDK + NDK, CMake</li>
-</ul>
-<h3 id="steps">5.2 Steps</h3>
+<h2 id="domain-layer">3) Domain Layer</h2>
+<p>The <strong>Domain Layer</strong> contains the business logic and
+defines contracts for data operations.</p>
+<h3 id="repository-interface"><strong>Repository Interface</strong></h3>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> AuthRepository <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    suspend <span class="kw">fun</span> <span class="fu">testEncryptedAuth</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">userId</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">sessionId</span><span class="op">:</span> <span class="dt">String</span><span class="op">):</span> <span class="dt">Result</span><span class="op">&lt;</span><span class="dt">Map</span><span class="op">&lt;</span><span class="dt">String</span>, <span class="dt">Any</span><span class="op">&gt;&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suspend</span> <span class="kw">fun</span> <span class="fu">authenticateUser</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">userId</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">sessionId</span><span class="op">:</span> <span class="dt">String</span><span class="op">):</span> <span class="dt">Result</span><span class="op">&lt;</span><span class="dt">ApiResponse</span><span class="op">&lt;</span><span class="dt">AuthResponse</span><span class="op">&gt;&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suspend</span> <span class="kw">fun</span> <span class="fu">getUserProfile</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">userId</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">sessionId</span><span class="op">:</span> <span class="dt">String</span><span class="op">):</span> <span class="dt">Result</span><span class="op">&lt;</span><span class="dt">ApiResponse</span><span class="op">&lt;</span><span class="dt">User</span><span class="op">&gt;&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suspend</span> <span class="kw">fun</span> <span class="fu">performHealthCheck</span><span class="op">():</span> <span class="dt">Result</span><span class="op">&lt;</span><span class="dt">Map</span><span class="op">&lt;</span><span class="dt">String</span>, <span class="dt">Any</span><span class="op">&gt;&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suspend</span> <span class="kw">fun</span> <span class="fu">generateEncryptedKey</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">input</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">aad</span><span class="op">:</span> <span class="dt">String</span><span class="op">):</span> <span class="dt">Result</span><span class="op">&lt;</span><span class="dt">String</span><span class="op">&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="use-cases-business-logic"><strong>Use Cases (Business
+Logic)</strong></h3>
 <ol type="1">
-<li><p>Open the project in Android Studio.</p></li>
-<li><p>Sync Gradle.</p></li>
-<li><p>Select a device/emulator.</p></li>
-<li><p>Run ▶ or build via CLI:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> clean assembleDebug</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> installDebug</span></code></pre></div></li>
-<li><p>Grant network access if prompted.</p></li>
+<li><strong>TestEncryptedAuthUseCase</strong>: Tests encrypted
+authentication with validation</li>
+<li><strong>PerformHealthCheckUseCase</strong>: Performs API health
+monitoring</li>
+<li><strong>GenerateEncryptedKeyUseCase</strong>: Generates encrypted
+keys with validation</li>
+<li><strong>AuthenticateUserUseCase</strong>: Handles user
+authentication flow</li>
+<li><strong>GetUserProfileUseCase</strong>: Retrieves user profile
+data</li>
 </ol>
+<h3 id="use-case-example"><strong>Use Case Example</strong></h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TestEncryptedAuthUseCase<span class="op">(</span><span class="kw">private</span> <span class="kw">val</span> <span class="va">authRepository</span><span class="op">:</span> <span class="dt">AuthRepository</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    suspend <span class="kw">operator</span> <span class="kw">fun</span> <span class="fu">invoke</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">userId</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">sessionId</span><span class="op">:</span> <span class="dt">String</span><span class="op">):</span> <span class="dt">Result</span><span class="op">&lt;</span><span class="dt">Map</span><span class="op">&lt;</span><span class="dt">String</span>, <span class="dt">Any</span><span class="op">&gt;&gt;</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="kw">return</span> <span class="cf">if</span> <span class="op">(</span>userId<span class="op">.</span>isBlank<span class="op">()</span> <span class="op">||</span> sessionId<span class="op">.</span>isBlank<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            Result<span class="op">.</span>failure<span class="op">(</span>IllegalArgumentException<span class="op">(</span><span class="st">&quot;User ID and Session ID cannot be empty&quot;</span><span class="op">))</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            authRepository<span class="op">.</span>testEncryptedAuth<span class="op">(</span>context<span class="op">,</span> userId<span class="op">,</span> sessionId<span class="op">)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <hr />
-<h2 id="app-walkthrough">6) App Walkthrough</h2>
+<h2 id="data-layer">4) Data Layer</h2>
+<p>The <strong>Data Layer</strong> implements the domain contracts and
+manages data sources.</p>
+<h3 id="repository-implementation"><strong>Repository
+Implementation</strong></h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AuthRepositoryImpl<span class="op">(</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">apiService</span><span class="op">:</span> <span class="dt">ApiService</span><span class="op">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">testApiService</span><span class="op">:</span> <span class="dt">TestApiService</span><span class="op">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">encryptionHelper</span><span class="op">:</span> <span class="dt">EncryptionHelper</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">)</span> <span class="op">:</span> <span class="dt">AuthRepository</span> <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">override</span> suspend <span class="kw">fun</span> <span class="fu">testEncryptedAuth</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">userId</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">sessionId</span><span class="op">:</span> <span class="dt">String</span><span class="op">):</span> <span class="dt">Result</span><span class="op">&lt;</span><span class="dt">Map</span><span class="op">&lt;</span><span class="dt">String</span>, <span class="dt">Any</span><span class="op">&gt;&gt;</span> <span class="op">{</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">return</span> withContext<span class="op">(</span>Dispatchers<span class="op">.</span>IO<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                <span class="kw">val</span> <span class="va">input</span> <span class="op">=</span> <span class="st">&quot;</span><span class="ss">${</span>userId<span class="ss">}</span><span class="st">_</span><span class="ss">${</span>sessionId<span class="ss">}</span><span class="st">&quot;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                <span class="kw">val</span> <span class="va">authKey</span> <span class="op">=</span> encryptionHelper<span class="op">.</span>generateAuthKeyGcm<span class="op">(</span>context<span class="op">,</span> input<span class="op">,</span> input<span class="op">)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                <span class="kw">val</span> <span class="va">response</span> <span class="op">=</span> testApiService<span class="op">.</span>testAuthKey<span class="op">(</span>authKey<span class="op">)</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                </span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>response<span class="op">.</span>isSuccessful<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>                    response<span class="op">.</span>body<span class="op">()?.</span>let <span class="op">{</span> Result<span class="op">.</span>success<span class="op">(</span>it<span class="op">)</span> <span class="op">}</span> <span class="op">?:</span> Result<span class="op">.</span>failure<span class="op">(</span>Exception<span class="op">(</span><span class="st">&quot;Empty response&quot;</span><span class="op">))</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>                    Result<span class="op">.</span>failure<span class="op">(</span>Exception<span class="op">(</span><span class="st">&quot;API call failed: </span><span class="ss">${</span>response<span class="op">.</span>code<span class="op">()</span><span class="ss">}</span><span class="st">&quot;</span><span class="op">))</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>e<span class="op">:</span> Exception<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                Result<span class="op">.</span>failure<span class="op">(</span>e<span class="op">)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="data-sources"><strong>Data Sources</strong></h3>
 <ul>
-<li>Test NDK Encryption: Shows generated AES‑GCM payload.
-<img src="./images/test_encryption.png" alt="Test Encryption" width="12.5%" height="40%"/></li>
-<li>Test API Call: Sends <code>AuthKey</code> to
-<code>httpbin.org/headers</code>; echoes headers.
-<img src="./images/test_api.png" alt="Test API" width="12.5%" height="40%"/></li>
-<li>Health Check: Verifies network path via
-<code>httpbin.org/get</code>.
-<img src="./images/health.png" alt="Health Check" width="12.5%" height="40%"/></li>
+<li><strong>ApiService</strong>: Main REST API interface</li>
+<li><strong>TestApiService</strong>: Testing and demo API interface</li>
+<li><strong>EncryptionHelper</strong>: NDK-based encryption service</li>
 </ul>
 <hr />
-<h2 id="api-demo">7) API Demo</h2>
+<h2 id="presentation-layer">5) Presentation Layer</h2>
+<p>The <strong>Presentation Layer</strong> manages UI state and user
+interactions using MVVM pattern.</p>
+<h3 id="viewmodel-with-reactive-state"><strong>ViewModel with Reactive
+State</strong></h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MainViewModel<span class="op">(</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">testEncryptedAuthUseCase</span><span class="op">:</span> <span class="dt">TestEncryptedAuthUseCase</span><span class="op">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">performHealthCheckUseCase</span><span class="op">:</span> <span class="dt">PerformHealthCheckUseCase</span><span class="op">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ... other use cases</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="op">)</span> <span class="op">:</span> <span class="dt">ViewModel</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">_uiState</span> <span class="op">=</span> MutableStateFlow<span class="op">(</span>MainUiState<span class="op">())</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">uiState</span><span class="op">:</span> StateFlow<span class="op">&lt;</span>MainUiState<span class="op">&gt;</span> <span class="op">=</span> _uiState<span class="op">.</span>asStateFlow<span class="op">()</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">fun</span> <span class="fu">testApiCall</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">userId</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">sessionId</span><span class="op">:</span> <span class="dt">String</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        viewModelScope<span class="op">.</span>launch <span class="op">{</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            updateUiState<span class="op">(</span>isLoading <span class="op">=</span> <span class="kw">true</span><span class="op">)</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            </span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            testEncryptedAuthUseCase<span class="op">(</span>context<span class="op">,</span> userId<span class="op">,</span> sessionId<span class="op">).</span>fold<span class="op">(</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>                onSuccess <span class="op">=</span> <span class="op">{</span> response <span class="op">-&gt;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                    updateUiState<span class="op">(</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                        isLoading <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>                        result <span class="op">=</span> <span class="st">&quot;Success: </span><span class="ss">$response</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>                        isError <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>                        message <span class="op">=</span> <span class="st">&quot;API call successful!&quot;</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>                    <span class="op">)</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>                <span class="op">},</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>                onFailure <span class="op">=</span> <span class="op">{</span> error <span class="op">-&gt;</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>                    updateUiState<span class="op">(</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>                        isLoading <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>                        result <span class="op">=</span> <span class="st">&quot;Error: </span><span class="ss">${</span>error<span class="op">.</span>message<span class="ss">}</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>                        isError <span class="op">=</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>                        message <span class="op">=</span> <span class="st">&quot;API call failed&quot;</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>                    <span class="op">)</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>            <span class="op">)</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="ui-state-management"><strong>UI State Management</strong></h3>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">data</span> <span class="kw">class</span> MainUiState<span class="op">(</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">isLoading</span><span class="op">:</span> <span class="dt">Boolean</span> <span class="op">=</span> false<span class="op">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">result</span><span class="op">:</span> <span class="dt">String</span> <span class="op">=</span> <span class="st">&quot;Ready to test...&quot;</span><span class="op">,</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">isError</span><span class="op">:</span> <span class="dt">Boolean</span> <span class="op">=</span> false<span class="op">,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">message</span><span class="op">:</span> <span class="dt">String</span> <span class="op">=</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">)</span></span></code></pre></div>
+<h3 id="mainactivity-clean-ui-logic"><strong>MainActivity (Clean UI
+Logic)</strong></h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> MainActivity <span class="op">:</span> <span class="dt">AppCompatActivity</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">lateinit</span> <span class="kw">var</span> <span class="va">binding</span><span class="op">:</span> ActivityMainBinding</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">lateinit</span> <span class="kw">var</span> <span class="va">viewModel</span><span class="op">:</span> MainViewModel</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">fun</span> <span class="fu">observeViewModel</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        lifecycleScope<span class="op">.</span>launch <span class="op">{</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            viewModel<span class="op">.</span>uiState<span class="op">.</span>collect <span class="op">{</span> uiState <span class="op">-&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>                displayResult<span class="op">(</span>uiState<span class="op">.</span>result<span class="op">)</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>                showProgress<span class="op">(</span>uiState<span class="op">.</span>isLoading<span class="op">)</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                </span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>uiState<span class="op">.</span>message<span class="op">.</span>isNotEmpty<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>                    showToast<span class="op">(</span>uiState<span class="op">.</span>message<span class="op">)</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">fun</span> <span class="fu">testApiCall</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        <span class="kw">val</span> <span class="va">userId</span> <span class="op">=</span> binding<span class="op">.</span>userIdInput<span class="op">.</span>text<span class="op">.</span>toString<span class="op">().</span>trim<span class="op">()</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>        <span class="kw">val</span> <span class="va">sessionId</span> <span class="op">=</span> binding<span class="op">.</span>sessionIdInput<span class="op">.</span>text<span class="op">.</span>toString<span class="op">().</span>trim<span class="op">()</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>        viewModel<span class="op">.</span>testApiCall<span class="op">(</span><span class="kw">this</span><span class="op">,</span> userId<span class="op">,</span> sessionId<span class="op">)</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<hr />
+<h2 id="dependency-injection">6) Dependency Injection</h2>
+<p>The project uses <strong>Manual Dependency Injection</strong> with a
+custom container:</p>
+<h3 id="appcontainer-di-container"><strong>AppContainer (DI
+Container)</strong></h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AppContainer <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Network layer</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">apiService</span><span class="op">:</span> ApiService <span class="kw">by</span> lazy <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        NetworkConfig<span class="op">.</span>getApiService<span class="op">()</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">testApiService</span><span class="op">:</span> TestApiService <span class="kw">by</span> lazy <span class="op">{</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        NetworkConfig<span class="op">.</span>getTestApiService<span class="op">()</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Data layer</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">encryptionHelper</span><span class="op">:</span> EncryptionHelper <span class="kw">by</span> lazy <span class="op">{</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        EncryptionHelper<span class="op">()</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">val</span> <span class="va">authRepository</span><span class="op">:</span> AuthRepository <span class="kw">by</span> lazy <span class="op">{</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        AuthRepositoryImpl<span class="op">(</span>apiService<span class="op">,</span> testApiService<span class="op">,</span> encryptionHelper<span class="op">)</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Domain layer - Use Cases</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">testEncryptedAuthUseCase</span><span class="op">:</span> TestEncryptedAuthUseCase <span class="kw">by</span> lazy <span class="op">{</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        TestEncryptedAuthUseCase<span class="op">(</span>authRepository<span class="op">)</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">val</span> <span class="va">performHealthCheckUseCase</span><span class="op">:</span> PerformHealthCheckUseCase <span class="kw">by</span> lazy <span class="op">{</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        PerformHealthCheckUseCase<span class="op">(</span>authRepository<span class="op">)</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ... other use cases</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="viewmodelfactory"><strong>ViewModelFactory</strong></h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ViewModelFactory<span class="op">(</span><span class="kw">private</span> <span class="kw">val</span> <span class="va">appContainer</span><span class="op">:</span> <span class="dt">AppContainer</span><span class="op">)</span> <span class="op">:</span> <span class="dt">ViewModelProvider</span>.<span class="dt">Factory</span> <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">override</span> <span class="kw">fun</span> <span class="op">&lt;</span><span class="dt">T</span> <span class="op">:</span> <span class="dt">ViewModel</span><span class="op">&gt;</span> <span class="fu">create</span><span class="op">(</span><span class="va">modelClass</span><span class="op">:</span> <span class="dt">Class</span>&lt;<span class="va">T</span>&gt;<span class="op">):</span> <span class="dt">T</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="kw">return</span> <span class="cf">when</span> <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>            modelClass<span class="op">.</span>isAssignableFrom<span class="op">(</span>MainViewModel<span class="op">::</span><span class="kw">class</span>.java) -&gt; <span class="op">{</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>                MainViewModel<span class="op">(</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>                    testEncryptedAuthUseCase <span class="op">=</span> appContainer<span class="op">.</span>testEncryptedAuthUseCase<span class="op">,</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                    performHealthCheckUseCase <span class="op">=</span> appContainer<span class="op">.</span>performHealthCheckUseCase<span class="op">,</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                    generateEncryptedKeyUseCase <span class="op">=</span> appContainer<span class="op">.</span>generateEncryptedKeyUseCase<span class="op">,</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                    authenticateUserUseCase <span class="op">=</span> appContainer<span class="op">.</span>authenticateUserUseCase<span class="op">,</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>                    getUserProfileUseCase <span class="op">=</span> appContainer<span class="op">.</span>getUserProfileUseCase</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>                <span class="op">)</span> <span class="kw">as</span> T</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span> <span class="op">-&gt;</span> <span class="kw">throw</span> IllegalArgumentException<span class="op">(</span><span class="st">&quot;Unknown ViewModel class&quot;</span><span class="op">)</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<hr />
+<h2 id="crypto-implementation">7) Crypto Implementation</h2>
+<p>The encryption system uses <strong>AES-GCM</strong> with
+<strong>Android Keystore</strong> for secure key management:</p>
+<h3 id="encryption-process"><strong>Encryption Process</strong></h3>
+<p>The encryption system follows a secure multi-layer approach with
+native C++ acceleration and Kotlin fallback for maximum compatibility
+and performance.</p>
+<h3 id="encryptionhelper-implementation"><strong>EncryptionHelper
+Implementation</strong></h3>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> EncryptionHelper <span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">fun</span> <span class="fu">generateAuthKeyGcm</span><span class="op">(</span><span class="va">context</span><span class="op">:</span> <span class="dt">Context</span><span class="op">,</span> <span class="va">input</span><span class="op">:</span> <span class="dt">String</span><span class="op">,</span> <span class="va">aad</span><span class="op">:</span> <span class="dt">String</span><span class="op">?</span> <span class="op">=</span> null<span class="op">):</span> <span class="dt">String</span> <span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="kw">val</span> <span class="va">dataKey</span> <span class="op">=</span> KeystoreManager<span class="op">.</span>unwrapDataKey<span class="op">(</span>context<span class="op">)</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>            <span class="kw">val</span> <span class="va">message</span> <span class="op">=</span> <span class="st">&quot;</span><span class="ss">${</span>input<span class="ss">}</span><span class="st">_</span><span class="ss">${</span>System<span class="op">.</span>currentTimeMillis<span class="op">()</span><span class="ss">}</span><span class="st">&quot;</span><span class="op">.</span>toByteArray<span class="op">(</span>Charsets<span class="op">.</span>UTF_8<span class="op">)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>            <span class="kw">val</span> <span class="va">aadBytes</span> <span class="op">=</span> aad<span class="op">?.</span>toByteArray<span class="op">(</span>Charsets<span class="op">.</span>UTF_8<span class="op">)</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>nativeLoaded<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>                <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">val</span> <span class="va">iv</span> <span class="op">=</span> NativeCrypto<span class="op">.</span>generateIvGcm<span class="op">()</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> <span class="op">(</span>iv <span class="op">!=</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> iv<span class="op">.</span>size <span class="op">==</span> <span class="dv">12</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>                        <span class="kw">val</span> <span class="va">ct</span> <span class="op">=</span> NativeCrypto<span class="op">.</span>encryptAesGcm<span class="op">(</span>message<span class="op">,</span> dataKey<span class="op">,</span> iv<span class="op">,</span> aadBytes<span class="op">)</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">if</span> <span class="op">(</span>ct <span class="op">!=</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> ct <span class="kw">is</span> not empty<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>                            <span class="kw">val</span> <span class="va">payload</span> <span class="op">=</span> ByteArray<span class="op">(</span>iv<span class="op">.</span>size <span class="op">+</span> ct<span class="op">.</span>size<span class="op">)</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>                            System<span class="op">.</span>arraycopy<span class="op">(</span>iv<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> payload<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> iv<span class="op">.</span>size<span class="op">)</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>                            System<span class="op">.</span>arraycopy<span class="op">(</span>ct<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> payload<span class="op">,</span> iv<span class="op">.</span>size<span class="op">,</span> ct<span class="op">.</span>size<span class="op">)</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>                            <span class="kw">return</span> Base64<span class="op">.</span>encodeToString<span class="op">(</span>payload<span class="op">,</span> Base64<span class="op">.</span>NO_WRAP<span class="op">)</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>                        <span class="op">}</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>                    <span class="op">}</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>t<span class="op">:</span> Throwable<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>                    <span class="co">// Fall back to Kotlin implementation</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>                <span class="op">}</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>            <span class="kw">return</span> AesGcmFallback<span class="op">.</span>encryptToPayloadBase64<span class="op">(</span>message<span class="op">,</span> dataKey<span class="op">,</span> aadBytes<span class="op">)</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">finally</span> <span class="op">{</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>            KeystoreManager<span class="op">.</span>wipe<span class="op">(</span>dataKey<span class="op">)</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><img src="images/key_lifecycle.png" alt="Key Lifecycle Sequence Diagram" width="50%" height="50%"/></p>
+<hr />
+<h2 id="ndk-integration">8) NDK Integration</h2>
+<p>The native implementation provides high-performance encryption:</p>
+<h3 id="jni-bridge"><strong>JNI Bridge</strong></h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">extern</span> <span class="st">&quot;C&quot;</span> JNIEXPORT jbyteArray JNICALL</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>Java_com_technonnext_assignment_NativeCrypto_encryptAesGcm<span class="op">(</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    JNIEnv <span class="op">*</span>env<span class="op">,</span> jclass clazz<span class="op">,</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    jbyteArray message<span class="op">,</span> jbyteArray key<span class="op">,</span> jbyteArray iv<span class="op">,</span> jbyteArray aad<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Convert Java byte arrays to native</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    jsize msgLen <span class="op">=</span> env<span class="op">-&gt;</span>GetArrayLength<span class="op">(</span>message<span class="op">);</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    jbyte<span class="op">*</span> msgBytes <span class="op">=</span> env<span class="op">-&gt;</span>GetByteArrayElements<span class="op">(</span>message<span class="op">,</span> <span class="kw">nullptr</span><span class="op">);</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Perform AES-GCM encryption using libsodium</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">unsigned</span> <span class="dt">char</span> ciphertext<span class="op">[</span>msgLen <span class="op">+</span> crypto_aead_aes256gcm_ABYTES<span class="op">];</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">unsigned</span> <span class="dt">long</span> <span class="dt">long</span> ciphertext_len<span class="op">;</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> result <span class="op">=</span> crypto_aead_aes256gcm_encrypt<span class="op">(</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        ciphertext<span class="op">,</span> <span class="op">&amp;</span>ciphertext_len<span class="op">,</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">(</span><span class="dt">unsigned</span> <span class="dt">char</span><span class="op">*)</span>msgBytes<span class="op">,</span> msgLen<span class="op">,</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>        aadBytes<span class="op">,</span> aadLen<span class="op">,</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        <span class="kw">nullptr</span><span class="op">,</span> ivBytes<span class="op">,</span> keyBytes</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    <span class="op">);</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>result <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>        jbyteArray resultArray <span class="op">=</span> env<span class="op">-&gt;</span>NewByteArray<span class="op">(</span>ciphertext_len<span class="op">);</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>        env<span class="op">-&gt;</span>SetByteArrayRegion<span class="op">(</span>resultArray<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> ciphertext_len<span class="op">,</span> <span class="op">(</span>jbyte<span class="op">*)</span>ciphertext<span class="op">);</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> resultArray<span class="op">;</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">nullptr</span><span class="op">;</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode cmake"><code class="sourceCode cmake"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">cmake_minimum_required</span>(<span class="ot">VERSION</span> <span class="dt">3.22.1</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">project</span>(<span class="st">&quot;encryption&quot;</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">add_library</span>(</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="bn">encryption</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="ot">SHARED</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    aes_gcm_crypto.cpp</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    JniCallNative.cpp</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="kw">target_link_libraries</span>(</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="bn">encryption</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="dv">${log-lib}</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p><img src="images/ndk_flow.png" alt="NDK Integration Flow Diagram" width="50%" height="50%"/></p>
+<hr />
+<h2 id="build-run">9) Build &amp; Run</h2>
+<h3 id="prerequisites"><strong>Prerequisites</strong></h3>
 <ul>
-<li>Base URL: <code>https://httpbin.org/</code></li>
-<li>Endpoints used:
+<li>Android Studio Arctic Fox or later</li>
+<li>Android SDK API 24+</li>
+<li>NDK version 21.0+</li>
+<li>CMake 3.22.1+</li>
+</ul>
+<h3 id="build-commands"><strong>Build Commands</strong></h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean and build</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> clean assembleDebug</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Install on device</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> installDebug</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Run tests</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./gradlew</span> test</span></code></pre></div>
+<h3 id="project-dependencies"><strong>Project Dependencies</strong></h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>dependencies <span class="op">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Core Android</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    implementation <span class="er">&#39;</span>androidx<span class="op">.</span>core<span class="op">:</span>core<span class="op">-</span>ktx<span class="op">:</span><span class="fl">1.10.1</span><span class="er">&#39;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    implementation <span class="er">&#39;</span>androidx<span class="op">.</span>appcompat<span class="op">:</span>appcompat<span class="op">:</span><span class="fl">1.6.1</span><span class="er">&#39;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Architecture Components</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    implementation <span class="er">&#39;</span>androidx<span class="op">.</span>lifecycle<span class="op">:</span>lifecycle<span class="op">-</span>viewmodel<span class="op">-</span>ktx<span class="op">:</span><span class="fl">2.7.0</span><span class="er">&#39;</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    implementation <span class="er">&#39;</span>androidx<span class="op">.</span>lifecycle<span class="op">:</span>lifecycle<span class="op">-</span>livedata<span class="op">-</span>ktx<span class="op">:</span><span class="fl">2.7.0</span><span class="er">&#39;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Networking</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    implementation <span class="er">&#39;</span>com<span class="op">.</span>squareup<span class="op">.</span>retrofit2<span class="op">:</span>retrofit<span class="op">:</span><span class="fl">2.9.0</span><span class="er">&#39;</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    implementation <span class="er">&#39;</span>com<span class="op">.</span>squareup<span class="op">.</span>retrofit2<span class="op">:</span>converter<span class="op">-</span>gson<span class="op">:</span><span class="fl">2.9.0</span><span class="er">&#39;</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Coroutines</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    implementation <span class="er">&#39;</span>org<span class="op">.</span>jetbrains<span class="op">.</span>kotlinx<span class="op">:</span>kotlinx<span class="op">-</span>coroutines<span class="op">-</span>android<span class="op">:</span><span class="fl">1.7.3</span><span class="er">&#39;</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<hr />
+<h2 id="app-features">10) App Features</h2>
+<h3 id="main-features"><strong>Main Features</strong></h3>
+<p><img src="images/test_encryption.png" alt="Encryption Test" width="25%" height="25%"/></p>
+<ol type="1">
+<li><strong>NDK Encryption Test</strong>
 <ul>
-<li><code>GET /headers</code> (shows <code>AuthKey</code> header)</li>
-<li><code>GET /get</code> (connectivity)</li>
+<li>Tests native AES-GCM encryption</li>
+<li>Displays encrypted AuthKey payload</li>
+<li>Shows encryption performance metrics</li>
 </ul></li>
+</ol>
+<p><img src="images/test_api.png" alt="API Test" width="25%" height="25%"/></p>
+<ol start="2" type="1">
+<li><strong>API Authentication Test</strong>
+<ul>
+<li>Tests encrypted authentication with remote API</li>
+<li>Validates AuthKey in HTTP headers</li>
+<li>Displays API response data</li>
+</ul></li>
+</ol>
+<p><img src="images/health.png" alt="Health Check" width="25%" height="25%"/></p>
+<ol start="3" type="1">
+<li><strong>Health Check</strong>
+<ul>
+<li>Monitors API availability</li>
+<li>Tests network connectivity</li>
+<li>Validates service endpoints</li>
+</ul></li>
+</ol>
+<h3 id="ui-components"><strong>UI Components</strong></h3>
+<ul>
+<li><strong>Input Fields</strong>: User ID and Session ID entry</li>
+<li><strong>Action Buttons</strong>: Three main feature buttons</li>
+<li><strong>Result Display</strong>: Scrollable output with formatted
+results</li>
+<li><strong>Progress Indicators</strong>: Loading states for async
+operations</li>
+<li><strong>Toast Notifications</strong>: User feedback for actions</li>
 </ul>
-<p><img src="./images/api_headers.png" alt="API Headers" width="30%" height="30%"/></p>
+<hr />
+<h2 id="api-integration">11) API Integration</h2>
+<h3 id="api-endpoints"><strong>API Endpoints</strong></h3>
+<p>The app integrates with <strong>httpbin.org</strong> for testing:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> TestApiService <span class="op">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GET</span><span class="op">(</span><span class="st">&quot;headers&quot;</span><span class="op">)</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    suspend <span class="kw">fun</span> <span class="fu">testAuthKey</span><span class="op">(</span>@<span class="va">Header</span>(&quot;<span class="va">AuthKey</span>&quot;<span class="op">)</span> <span class="fu">authKey</span><span class="op">:</span> <span class="dt">String</span>)<span class="op">:</span> <span class="dt">Response</span><span class="op">&lt;</span><span class="dt">Map</span><span class="op">&lt;</span><span class="dt">String</span>, <span class="dt">Any</span><span class="op">&gt;&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GET</span><span class="op">(</span>&quot;<span class="va">status</span>/200&quot;<span class="op">)</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suspend</span> <span class="kw">fun</span> <span class="fu">healthCheck</span><span class="op">():</span> <span class="dt">Response</span><span class="op">&lt;</span><span class="dt">Map</span><span class="op">&lt;</span><span class="dt">String</span>, <span class="dt">Any</span><span class="op">&gt;&gt;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> <span class="fu">ApiService</span> <span class="op">{</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">@POST</span><span class="op">(</span><span class="st">&quot;post&quot;</span><span class="op">)</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    suspend <span class="kw">fun</span> <span class="fu">authenticate</span><span class="op">(</span>@<span class="va">Header</span>(&quot;<span class="va">AuthKey</span>&quot;<span class="op">)</span> <span class="fu">authKey</span><span class="op">:</span> <span class="dt">String</span>, <span class="at">@Field</span><span class="op">(</span>&quot;<span class="va">userId</span>&quot;<span class="op">)</span> <span class="fu">userId</span><span class="op">:</span> <span class="dt">String</span>)<span class="op">:</span> <span class="dt">Response</span><span class="op">&lt;</span><span class="dt">ApiResponse</span><span class="op">&lt;</span><span class="dt">AuthResponse</span><span class="op">&gt;&gt;</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GET</span><span class="op">(</span>&quot;<span class="va">user</span>&quot;<span class="op">)</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suspend</span> <span class="kw">fun</span> <span class="fu">getUserProfile</span><span class="op">(</span>@<span class="va">Header</span>(&quot;<span class="va">AuthKey</span>&quot;<span class="op">)</span> <span class="fu">authKey</span><span class="op">:</span> <span class="dt">String</span>)<span class="op">:</span> <span class="dt">Response</span><span class="op">&lt;</span><span class="dt">ApiResponse</span><span class="op">&lt;</span><span class="dt">User</span><span class="op">&gt;&gt;</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h3 id="authentication-flow"><strong>Authentication Flow</strong></h3>
+<ol type="1">
+<li><strong>Input Validation</strong>: Validate user credentials</li>
+<li><strong>Key Generation</strong>: Create encrypted AuthKey using
+NDK</li>
+<li><strong>API Request</strong>: Send request with AuthKey header</li>
+<li><strong>Response Processing</strong>: Handle success/error
+responses</li>
+<li><strong>UI Update</strong>: Display results to user</li>
+</ol>
+<h3 id="payload-structure"><strong>Payload Structure</strong></h3>
+<pre><code>AuthKey = Base64(IV || Ciphertext || Authentication_Tag)</code></pre>
+<p><img src="images/payload_structure.png" alt="Payload Structure Diagram" width="50%" height="50%"/></p>
+<h3 id="example-api-response"><strong>Example API Response</strong></h3>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;AuthKey&quot;</span><span class="fu">:</span> <span class="st">&quot;dGVzdF9hdXRoX2tleV9lbmNyeXB0ZWQ=...&quot;</span><span class="fu">,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Host&quot;</span><span class="fu">:</span> <span class="st">&quot;httpbin.org&quot;</span><span class="fu">,</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;User-Agent&quot;</span><span class="fu">:</span> <span class="st">&quot;okhttp/4.12.0&quot;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://httpbin.org/headers&quot;</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<hr />
+<h2 id="conclusion"><strong>Conclusion</strong></h2>
+<p>This project demonstrates a <strong>production-ready Android
+application</strong> using <strong>MVVM Clean Architecture</strong>
+with:</p>
+<p>✅ <strong>Modern Architecture</strong>: Clean separation of concerns
+with MVVM pattern<br />
+✅ <strong>Security</strong>: NDK-based AES-GCM encryption with Android
+Keystore<br />
+✅ <strong>Performance</strong>: Reactive UI with efficient state
+management<br />
+✅ <strong>Testability</strong>: Comprehensive architecture for unit
+testing<br />
+✅ <strong>Maintainability</strong>: Well-structured codebase following
+SOLID principles<br />
+✅ <strong>Scalability</strong>: Easy to extend with new features and
+capabilities</p>
+<p>The implementation showcases best practices for Android development,
+cryptographic security, and architectural design patterns that can be
+applied to enterprise-grade applications.</p>
+<hr />
+</body>
+</html>
